@@ -6,9 +6,9 @@
 //
 // Uruchamiaj PO resecie, przy działającej aplikacji:
 //   node docs/recording/production-planning/reset-demo.cjs
-//   node docs/recording/production-planning/enrich-vacu-like-demo.cjs
+//   node docs/recording/production-planning/enrich-make-to-order-demo.cjs
 // Usunięcie wszystkiego, co ten skrypt dodał:
-//   node docs/recording/production-planning/enrich-vacu-like-demo.cjs --remove
+//   node docs/recording/production-planning/enrich-make-to-order-demo.cjs --remove
 //
 // Idempotentny: gniazda, materiały i wyroby szuka po kodzie, zlecenia `ZK/…` usuwa i zakłada
 // od nowa z terminami liczonymi od dzisiaj (dni robocze, jak reset).
