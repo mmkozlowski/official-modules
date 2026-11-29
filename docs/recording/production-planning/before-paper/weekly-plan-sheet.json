@@ -1,0 +1,55 @@
+{
+  "_comment": "Fikcyjna papierowa kartka planu tygodniowego (stan 'przed systemem') do odcinka 15. Wszyscy klienci, numery zamówień, kraje i ilości są zmyślone. Układ kolumn odwzorowuje typową kartkę planu z hali; dwie ostatnie kolumny są celowo puste, tak jak na papierze. ticks = odhaczone sztuki (czerwony długopis), highlight = zakreślacz (zrobione), hand = dopisek ręczny przy ilości.",
+  "brand": "Bałtycka Szwalnia",
+  "form": "F-12 Formularz planu produkcji",
+  "columns": ["Nazwa klienta", "Kraj", "Numer zamówienia", "Ilość", "Nazwa wyrobu", "RAL stelaża", "Kolor", "Tkanina", "Wymiar / wariant", "Dodatkowe informacje", "Pakowanie", "Planowana data wysyłki", "Weryfikacja materiałowa – Mag", "Priorytet"],
+  "weeks": [
+    {
+      "number": 49,
+      "range": "30.11. – 04.12. 2026",
+      "orders": [
+        { "client": "Hotel Wydmowy", "country": "Polska", "number": "398/10/2026", "lines": [
+          { "qty": 1, "ticks": 1, "highlight": true, "product": "Zestaw wypoczynkowy ALU (sofa + 2 fotele)", "ral": "7016", "colour": "antracyt", "fabric": "akryl antracyt", "variant": "sofa 3-os.", "extra": "haft logo na oparciu", "packing": "skrzynia", "ship": "02.12.2026" },
+          { "qty": 2, "ticks": 2, "highlight": true, "product": "Leżak ALU z materacem", "ral": "7016", "colour": "antracyt", "fabric": "akryl antracyt", "variant": "materac 8 cm", "extra": "", "packing": "skrzynia", "ship": "02.12.2026" }
+        ] },
+        { "client": "Nordvik Garden AB", "country": "Szwecja", "number": "412/10/2026", "lines": [
+          { "qty": 5, "ticks": 2, "hand": "2+3", "product": "Leżak ALU z materacem", "ral": "9016", "colour": "biały", "fabric": "PVC grafit", "variant": "materac 8 cm", "extra": "etykiety EN, 4 szt. w skrzyni", "packing": "skrzynia", "ship": "04.12.2026" },
+          { "qty": 10, "ticks": 10, "highlight": true, "product": "Pokrowiec wodoodporny 200×100", "ral": "—", "colour": "—", "fabric": "PVC grafit", "variant": "zgrzewany", "extra": "", "packing": "karton", "ship": "04.12.2026" }
+        ] },
+        { "client": "Kawiarnia Pod Żaglem", "country": "Polska", "number": "405/10/2026", "lines": [
+          { "qty": 12, "ticks": 12, "highlight": true, "product": "Poduszka na ławkę 120×60", "ral": "—", "colour": "—", "fabric": "outdoor paski grafit", "variant": "8 cm, rzep", "extra": "", "packing": "worek + karton", "ship": "01.12.2026" },
+          { "qty": 3, "ticks": 3, "highlight": true, "product": "Stół ogrodowy 120×80", "ral": "7016", "colour": "akacja / antracyt", "fabric": "—", "variant": "blat akacja", "extra": "olejowanie 2×", "packing": "karton", "ship": "01.12.2026" }
+        ] },
+        { "client": "Terrazza Blu", "country": "Chorwacja", "number": "377/09/2026", "lines": [
+          { "qty": 8, "ticks": 5, "hand": "5+3", "product": "Parasol 3×3 m z logo", "ral": "9016", "colour": "biały", "fabric": "akryl antracyt", "variant": "maszt z korbą", "extra": "logo haft 30 cm – plik OK", "packing": "karton", "ship": "03.12.2026" }
+        ] },
+        { "client": "Strandhus Ølby", "country": "Dania TIR 3", "number": "421/11/2026", "lines": [
+          { "qty": 4, "ticks": 0, "product": "Zestaw wypoczynkowy ALU (sofa + 2 fotele)", "ral": "9005", "colour": "czarny", "fabric": "outdoor szara", "variant": "fotele bez podłokietnika", "extra": "stelaże z lakierni – dzwonić!", "packing": "skrzynia", "ship": "04.12.2026" }
+        ] }
+      ]
+    },
+    {
+      "number": 50,
+      "range": "07.12. – 11.12. 2026",
+      "orders": [
+        { "client": "Nordvik Garden AB", "country": "Szwecja", "number": "412/10/2026", "lines": [
+          { "qty": 3, "ticks": 1, "hand": "z tyg. 49", "product": "Leżak ALU z materacem", "ral": "9016", "colour": "biały", "fabric": "PVC grafit", "variant": "materac 8 cm", "extra": "reszta z tyg. 49, etykiety EN", "packing": "skrzynia", "ship": "08.12.2026" }
+        ] },
+        { "client": "Ogrody Lindenhof", "country": "Niemcy", "number": "416/10/2026", "lines": [
+          { "qty": 20, "ticks": 6, "product": "Parasol 3×3 m z logo", "ral": "7016", "colour": "antracyt", "fabric": "akryl antracyt", "variant": "maszt z korbą", "extra": "BRAK pliku logo – nie pakować", "packing": "karton", "ship": "10.12.2026" },
+          { "qty": 20, "ticks": 0, "product": "Pokrowiec wodoodporny 200×100", "ral": "—", "colour": "—", "fabric": "PVC grafit", "variant": "zgrzewany", "extra": "razem z parasolami", "packing": "karton zbiorczy", "ship": "10.12.2026" }
+        ] },
+        { "client": "Camping Zatoka Mew", "country": "Polska", "number": "409/10/2026", "lines": [
+          { "qty": 30, "ticks": 30, "highlight": true, "product": "Poduszka na krzesło 45×45", "ral": "—", "colour": "—", "fabric": "outdoor szara", "variant": "5 cm, troki", "extra": "", "packing": "worek + karton", "ship": "07.12.2026" }
+        ] },
+        { "client": "Bergblick Gasthof", "country": "Austria", "number": "388/09/2026", "lines": [
+          { "qty": 2, "ticks": 0, "product": "Zestaw wypoczynkowy ALU (sofa + 2 fotele)", "ral": "9005", "colour": "czarny", "fabric": "PVC grafit", "variant": "sofa 3-os.", "extra": "z pro formy z września", "packing": "skrzynia", "ship": "11.12.2026" },
+          { "qty": 6, "ticks": 0, "product": "Leżak ALU z materacem", "ral": "9005", "colour": "czarny", "fabric": "PVC grafit", "variant": "materac 8 cm", "extra": "", "packing": "półskrzynia", "ship": "11.12.2026" }
+        ] },
+        { "client": "Bistro Bursztynek", "country": "Polska", "number": "419/11/2026", "lines": [
+          { "qty": 4, "ticks": 4, "highlight": true, "product": "Stół ogrodowy 120×80", "ral": "9016", "colour": "akacja / biały", "fabric": "—", "variant": "blat akacja", "extra": "", "packing": "karton", "ship": "08.12.2026" }
+        ] }
+      ]
+    }
+  ]
+}
