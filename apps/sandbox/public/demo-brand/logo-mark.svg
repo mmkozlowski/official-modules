@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Bałtycka Szwalnia">
+  <title>Bałtycka Szwalnia</title>
+  <circle cx="32" cy="32" r="32" fill="#13365C"/>
+  <path d="M19 31a13 13 0 0 1 26 0z" fill="#E6C98F"/>
+  <path d="M12.2 37c4.4-4 8.8-4 13.2 0s8.8 4 13.2 0 8.8-4 13.2 0" fill="none" stroke="#E6C98F" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M14 47.5c4-3.4 8-3.4 12 0s8 3.4 12 0 8-3.4 12 0" fill="none" stroke="#E6C98F" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="4.2 4.4"/>
+</svg>

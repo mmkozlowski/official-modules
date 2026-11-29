@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 72" width="372" height="72" role="img" aria-label="Bałtycka Szwalnia — meble i tekstylia ogrodowe">
+  <title>Bałtycka Szwalnia</title>
+  <g transform="translate(4 4)">
+  <circle cx="32" cy="32" r="32" fill="#13365C"/>
+  <path d="M19 31a13 13 0 0 1 26 0z" fill="#E6C98F"/>
+  <path d="M12.2 37c4.4-4 8.8-4 13.2 0s8.8 4 13.2 0 8.8-4 13.2 0" fill="none" stroke="#E6C98F" stroke-width="4.6" stroke-linecap="round"/>
+  <path d="M14 47.5c4-3.4 8-3.4 12 0s8 3.4 12 0 8-3.4 12 0" fill="none" stroke="#E6C98F" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="4.2 4.4"/>
+  </g>
+  <text x="84" y="38" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="27" font-weight="700" letter-spacing="-0.3" fill="#13365C">Bałtycka Szwalnia</text>
+  <text x="85" y="58" font-family="'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#A8834A">MEBLE I TEKSTYLIA OGRODOWE · POMORZE</text>
+</svg>
