@@ -2,7 +2,15 @@ import type { NextConfig } from "next";
 import { resolveAllowedDevOrigins } from './src/lib/dev-origins'
 
 const isDevelopment = process.env.NODE_ENV !== 'production'
-const allowedDevOrigins = isDevelopment ? resolveAllowedDevOrigins() : []
+// mercato CLI spawns `next dev` with NODE_ENV=production, so this must not depend on NODE_ENV;
+// Next.js ignores allowedDevOrigins outside the dev server anyway.
+// Demo only: the tailnet host is hard-coded so the demo works through `tailscale serve`
+// without editing .env (an .env change restarts the running dev server).
+const DEMO_TAILNET_HOST = 'macbook-pro-mateusz.taild4f545.ts.net'
+const allowedDevOrigins = Array.from(new Set([...resolveAllowedDevOrigins(), DEMO_TAILNET_HOST]))
+// Demo recording: the Next.js dev indicator ("N" button, bottom-left) is hidden by default.
+// Set NEXT_DEV_INDICATOR=true to bring it back while developing.
+const showDevIndicator = process.env.NEXT_DEV_INDICATOR === 'true'
 
 const nextConfig: NextConfig = {
   distDir: '.mercato/next',
@@ -16,6 +24,7 @@ const nextConfig: NextConfig = {
       : {}),
   },
   allowedDevOrigins: allowedDevOrigins.length > 0 ? allowedDevOrigins : undefined,
+  devIndicators: showDevIndicator ? { position: 'bottom-left' } : false,
   // Transpile @open-mercato packages that have TypeScript in src/
   // Note: @open-mercato/shared is excluded as it has pre-built dist/ files
   transpilePackages: [
