@@ -4,6 +4,6 @@
 export const demoBrand = {
   name: 'Bałtycka Szwalnia',
   tagline: 'Meble i tekstylia ogrodowe · Pomorze',
-  productName: 'Bałtycka Szwalnia · Open Mercato',
+  productName: 'Bałtycka Szwalnia',
   logoMarkSrc: '/demo-brand/logo-mark.svg',
 } as const
