@@ -1,13 +1,18 @@
 // Renderuje fikcyjną papierową kartkę planu tygodniowego (stan „przed systemem”) do PNG:
 //   weekly-plan-board.png — dwa wydruki przypięte magnesami do tablicy (odręczne ptaszki, zakreślacz),
 //   weekly-plan-clean.png — te same arkusze płasko, bez tablicy.
-// Dane: weekly-plan-sheet.json. Uruchom: node docs/recording/production-planning/before-paper/render-sheet.cjs
+// Dane: weekly-plan-sheet.json (domyślnie) albo plik podany jako argument, np. sports-weekly-plan-sheet.json.
+// Nazwy plików wyjściowych biorą się z `outputPrefix` w danych (domyślnie weekly-plan).
+// Uruchom: node docs/recording/production-planning/before-paper/render-sheet.cjs [plik-danych.json]
 const fs = require('node:fs')
 const path = require('node:path')
-const { chromium } = require(process.env.PLAYWRIGHT || '/Users/mac/Repo/flowbiz-erp/node_modules/playwright')
+const { chromium } = require(process.env.PLAYWRIGHT || 'playwright')
 
 const DIR = __dirname
-const sheetData = JSON.parse(fs.readFileSync(path.join(DIR, 'weekly-plan-sheet.json'), 'utf8'))
+const sheetData = JSON.parse(fs.readFileSync(path.resolve(DIR, process.argv[2] || 'weekly-plan-sheet.json'), 'utf8'))
+const OUTPUT_PREFIX = sheetData.outputPrefix || 'weekly-plan'
+// Kolumny między „Ilość” a dwiema pustymi: pierwsza to nazwa wyrobu (zakreślacz).
+const LINE_FIELDS = sheetData.lineFields || ['product', 'ral', 'colour', 'fabric', 'variant', 'extra', 'packing', 'ship']
 const escapeHtml = (text) => String(text ?? '').replace(/[&<>"]/g, (char) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[char])
 
 function sheetHtml(week, rotation, board) {
@@ -21,17 +26,18 @@ function sheetHtml(week, rotation, board) {
       rows.push(`<tr class="${line.highlight ? 'hl' : ''}">
         ${first ? `<td rowspan="${span}" class="client">${escapeHtml(order.client)}</td><td rowspan="${span}">${escapeHtml(order.country)}</td><td rowspan="${span}">${escapeHtml(order.number)}</td>` : ''}
         <td class="qty">${hand}${ticks}<b>${line.qty}</b></td>
-        <td class="prod"><span class="mark">${escapeHtml(line.product)}</span></td>
-        <td>${escapeHtml(line.ral)}</td><td>${escapeHtml(line.colour)}</td><td>${escapeHtml(line.fabric)}</td>
-        <td>${escapeHtml(line.variant)}</td><td class="extra">${escapeHtml(line.extra)}</td><td>${escapeHtml(line.packing)}</td>
-        <td>${escapeHtml(line.ship)}</td><td></td><td></td></tr>`)
+        ${LINE_FIELDS.map((field, position) =>
+          position === 0
+            ? `<td class="prod"><span class="mark">${escapeHtml(line[field])}</span></td>`
+            : `<td${field === 'extra' ? ' class="extra"' : ''}>${escapeHtml(line[field])}</td>`).join('')}
+        <td></td><td></td></tr>`)
     })
   }
   const head = sheetData.columns.map((column) => `<th>${escapeHtml(column)}</th>`).join('')
   return `<section class="sheet" style="transform: rotate(${rotation}deg)">${board ? '<i class="mag" style="left:-34px;top:-34px"></i><i class="mag" style="right:-34px;top:-34px"></i>' : ''}
-    <div class="top"><div class="logo">${escapeHtml(sheetData.brand)}</div>
+    <div class="top"><div class="logo">${escapeHtml(sheetData.brand)}${sheetData.brandTagline ? `<div class="tagline">${escapeHtml(sheetData.brandTagline)}</div>` : ''}</div>
       <div class="title"><div class="form">${escapeHtml(sheetData.form)}</div><div class="h">Plan produkcji</div>
-      <div class="h2">Tydzień ${week.number} &nbsp; ${escapeHtml(week.range)}</div></div><div class="valid">Obowiązuje od: 02.01.2026</div></div>
+      <div class="h2">Tydzień ${week.number} &nbsp; ${escapeHtml(week.range)}</div></div><div class="valid">Obowiązuje od: ${escapeHtml(sheetData.validFrom || '02.01.2026')}</div></div>
     <table><thead><tr>${head}</tr></thead><tbody>${rows.join('')}</tbody></table></section>`
 }
 
@@ -43,7 +49,8 @@ function page(board) {
   ${board ? '.wrap{border:18px solid #b8bec4;border-radius:6px;box-shadow:inset 0 0 30px rgba(0,0,0,.08)}' : ''}
   .sheet{position:relative;background:#fff;margin:0 0 ${board ? '46px' : '30px'};padding:22px 26px 28px;box-shadow:${board ? '0 6px 16px rgba(0,0,0,.25)' : '0 0 0 1px #ccc'}}
   .top{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:8px}
-  .logo{font-weight:900;font-style:italic;font-size:30px;letter-spacing:-1px;color:#1d3557}
+  .logo{font-weight:900;font-style:italic;font-size:30px;letter-spacing:-1px;color:${sheetData.brandColor || '#1d3557'}}
+  .tagline{font-size:11px;font-weight:600;font-style:normal;letter-spacing:.5px;color:#444;text-transform:uppercase}
   .title{text-align:center}.form{font-size:11px;color:#444}.h{font-size:24px;font-weight:700}.h2{font-size:20px;font-weight:700}
   .valid{font-size:10px;color:#555}
   table{border-collapse:collapse;width:100%;font-size:12.5px}
@@ -60,9 +67,10 @@ function page(board) {
 }
 
 ;(async () => {
-  const browser = await chromium.launch()
+  // CHROME_PATH: dowolny Chrome/Chromium, gdy Playwright nie ma pobranej własnej przeglądarki.
+  const browser = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {})
   const pageHandle = await browser.newPage({ viewport: { width: 1700, height: 1000 }, deviceScaleFactor: 1.5 })
-  for (const [name, board] of [['weekly-plan-board', true], ['weekly-plan-clean', false]]) {
+  for (const [name, board] of [[`${OUTPUT_PREFIX}-board`, true], [`${OUTPUT_PREFIX}-clean`, false]]) {
     const html = page(board)
     fs.writeFileSync(path.join(DIR, `${name}.html`), html)
     await pageHandle.setContent(html)

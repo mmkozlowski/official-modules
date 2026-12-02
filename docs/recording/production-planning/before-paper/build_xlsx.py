@@ -1,10 +1,12 @@
 """Builds weekly-plan-sheet.xlsx (one sheet per week) from weekly-plan-sheet.json.
 
-Needs openpyxl: PYTHONPATH=<dir with openpyxl> python3 build_xlsx.py
+Needs openpyxl: PYTHONPATH=<dir with openpyxl> python3 build_xlsx.py [data-file.json]
+The output name comes from `outputPrefix` in the data (default weekly-plan).
 Ticks are written into the quantity cell ("✓✓ 5"), highlighted rows get a green fill,
 the two last columns stay empty — as on the paper sheet.
 """
 import json
+import sys
 from pathlib import Path
 
 from openpyxl import Workbook
@@ -12,7 +14,11 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 
 HERE = Path(__file__).parent
-sheet_data = json.loads((HERE / "weekly-plan-sheet.json").read_text(encoding="utf-8"))
+data_file = sys.argv[1] if len(sys.argv) > 1 else "weekly-plan-sheet.json"
+sheet_data = json.loads((HERE / data_file).read_text(encoding="utf-8"))
+output_prefix = sheet_data.get("outputPrefix", "weekly-plan")
+line_fields = sheet_data.get("lineFields", ["product", "ral", "colour", "fabric", "variant", "extra", "packing", "ship"])
+brand_color = sheet_data.get("brandColor", "#1D3557").lstrip("#").upper()
 
 thin = Side(style="thin", color="555555")
 border = Border(left=thin, right=thin, top=thin, bottom=thin)
@@ -25,7 +31,9 @@ workbook.remove(workbook.active)
 for week in sheet_data["weeks"]:
     worksheet = workbook.create_sheet(f"Tydzień {week['number']}")
     worksheet["A1"] = sheet_data["brand"]
-    worksheet["A1"].font = Font(bold=True, italic=True, size=16, color="1D3557")
+    worksheet["A1"].font = Font(bold=True, italic=True, size=16, color=brand_color)
+    if sheet_data.get("brandTagline"):
+        worksheet["A2"] = sheet_data["brandTagline"]
     worksheet["E1"] = sheet_data["form"]
     worksheet["E2"] = f"Plan produkcji — Tydzień {week['number']}  {week['range']}"
     worksheet["E2"].font = Font(bold=True, size=14)
@@ -43,8 +51,8 @@ for week in sheet_data["weeks"]:
         for line in order["lines"]:
             ticks = "✓" * line.get("ticks", 0)
             quantity = f"{line.get('hand', '')} {ticks} {line['qty']}".strip()
-            values = [order["client"], order["country"], order["number"], quantity, line["product"], line["ral"], line["colour"],
-                      line["fabric"], line["variant"], line["extra"], line["packing"], line["ship"], "", ""]
+            values = [order["client"], order["country"], order["number"], quantity,
+                      *(line.get(field, "") for field in line_fields), "", ""]
             for column, value in enumerate(values, start=1):
                 cell = worksheet.cell(row=row, column=column, value=value)
                 cell.border = border
@@ -61,5 +69,5 @@ for week in sheet_data["weeks"]:
     worksheet.page_setup.orientation = "landscape"
     worksheet.page_setup.fitToWidth = 1
 
-workbook.save(HERE / "weekly-plan-sheet.xlsx")
-print("zapisano weekly-plan-sheet.xlsx")
+workbook.save(HERE / f"{output_prefix}-sheet.xlsx")
+print(f"zapisano {output_prefix}-sheet.xlsx")

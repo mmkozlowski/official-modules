@@ -1,0 +1,61 @@
+{
+  "_comment": "Fikcyjna papierowa kartka planu tygodniowego (stan 'przed systemem') — drugi przypadek: producent sprzętu sportowego (szwalnia + spawalnia + pianki). Marka, klienci, numery zamówień, kraje i ilości są zmyślone. Dwie ostatnie kolumny celowo puste, jak na papierze. ticks = odhaczone sztuki (czerwony długopis), highlight = zakreślacz (zrobione), hand = dopisek ręczny przy ilości.",
+  "outputPrefix": "sports-weekly-plan",
+  "brand": "SportProd",
+  "brandTagline": "Produkcja sprzętu sportowego",
+  "brandColor": "#c1121f",
+  "form": "F-07 Formularz planu produkcji",
+  "validFrom": "05.01.2026",
+  "columns": ["Klient", "Kraj", "Numer zamówienia", "Ilość", "Nazwa wyrobu", "Rozmiar / wariant", "Kolor", "Materiał", "Nadruk / logo", "Dodatkowe informacje", "Pakowanie", "Planowana data wysyłki", "Weryfikacja materiałowa – Mag", "Priorytet"],
+  "lineFields": ["product", "variant", "colour", "material", "print", "extra", "packing", "ship"],
+  "weeks": [
+    {
+      "number": 50,
+      "range": "07.12. – 11.12. 2026",
+      "orders": [
+        { "client": "Szkoła Podstawowa nr 4", "country": "Polska", "number": "PR/211/2026", "lines": [
+          { "qty": 12, "ticks": 12, "highlight": true, "product": "Materac gimnastyczny", "variant": "200×120×10 cm", "colour": "niebieski", "material": "pianka T25 + PVC", "print": "—", "extra": "faktura do 15.12 – koniec budżetu", "packing": "folia", "ship": "08.12.2026" },
+          { "qty": 4, "ticks": 4, "highlight": true, "product": "Ławka gimnastyczna", "variant": "3 m", "colour": "lakier bezb.", "material": "sosna + stal", "print": "—", "extra": "", "packing": "folia + narożniki", "ship": "08.12.2026" },
+          { "qty": 1, "ticks": 0, "product": "Skrzynia gimnastyczna", "variant": "5-częściowa", "colour": "skaj czerwony", "material": "sklejka + skaj", "print": "—", "extra": "góra skaj – brak, zamówiony", "packing": "paleta", "ship": "08.12.2026" }
+        ] },
+        { "client": "Klub Bokserski Lewy Sierpowy", "country": "Polska", "number": "PR/219/2026", "lines": [
+          { "qty": 10, "ticks": 6, "hand": "6+4", "product": "Worek bokserski", "variant": "120 cm / 35 kg", "colour": "czarny", "material": "skóra synt. + ścinki", "print": "logo klubu sitodruk", "extra": "logo – akcept klienta OK", "packing": "karton", "ship": "09.12.2026" }
+        ] },
+        { "client": "Fitnesspark Nordhalle", "country": "Niemcy", "number": "PR/204/2026", "lines": [
+          { "qty": 40, "ticks": 40, "highlight": true, "product": "Mata do ćwiczeń", "variant": "180×60×1,5 cm", "colour": "antracyt", "material": "NBR", "print": "logo tłoczone", "extra": "etykiety DE", "packing": "karton zbiorczy", "ship": "07.12.2026" },
+          { "qty": 6, "ticks": 2, "hand": "2+4", "product": "Skrzynia plyometryczna", "variant": "3 w 1 (50/60/75)", "colour": "czarny", "material": "pianka + PVC", "print": "logo haft", "extra": "haft – plik DST OK", "packing": "karton", "ship": "10.12.2026" }
+        ] },
+        { "client": "Akademia Piłkarska Zielone Boisko", "country": "Polska", "number": "PR/223/2026", "lines": [
+          { "qty": 2, "ticks": 0, "product": "Bramka piłkarska ALU", "variant": "5×2 m, przenośna", "colour": "RAL 9010", "material": "profil ALU 80×80", "print": "—", "extra": "spawalnia – dzwonić! atest do dok.", "packing": "skrzynia", "ship": "11.12.2026" },
+          { "qty": 2, "ticks": 0, "product": "Siatka do bramki", "variant": "5×2 m, gł. 0,8/1,5", "colour": "biała", "material": "PP 4 mm", "print": "—", "extra": "razem z bramkami", "packing": "worek", "ship": "11.12.2026" }
+        ] },
+        { "client": "IF Sjöbris", "country": "Szwecja", "number": "PR/198/2026", "lines": [
+          { "qty": 24, "ticks": 18, "hand": "18 + 6 pon.", "product": "Mata tatami", "variant": "100×100×4 cm", "colour": "zielony / czerwony", "material": "pianka EVA", "print": "—", "extra": "TIR wspólny z PR/199", "packing": "paleta", "ship": "09.12.2026" }
+        ] }
+      ]
+    },
+    {
+      "number": 51,
+      "range": "14.12. – 18.12. 2026",
+      "orders": [
+        { "client": "Sportcentrum Kolín", "country": "Czechy", "number": "PR/214/2026", "lines": [
+          { "qty": 30, "ticks": 0, "product": "Materac gimnastyczny", "variant": "200×100×5 cm", "colour": "szary", "material": "pianka T25 + PVC", "print": "logo sitodruk", "extra": "pianka T25 – czekamy na dostawę", "packing": "folia", "ship": "15.12.2026" },
+          { "qty": 8, "ticks": 0, "product": "Worek bokserski", "variant": "150 cm / 45 kg", "colour": "czarny / czerwony", "material": "skóra synt. + ścinki", "print": "logo sitodruk", "extra": "BRAK pliku logo – nie szyć", "packing": "karton", "ship": "16.12.2026" }
+        ] },
+        { "client": "Klub Bokserski Lewy Sierpowy", "country": "Polska", "number": "PR/219/2026", "lines": [
+          { "qty": 4, "ticks": 0, "hand": "z tyg. 50", "product": "Worek bokserski", "variant": "120 cm / 35 kg", "colour": "czarny", "material": "skóra synt. + ścinki", "print": "logo klubu sitodruk", "extra": "reszta z tyg. 50", "packing": "karton", "ship": "14.12.2026" }
+        ] },
+        { "client": "Liceum Ogólnokształcące nr 2", "country": "Polska", "number": "PR/226/2026", "lines": [
+          { "qty": 1, "ticks": 0, "product": "Piłkochwyt", "variant": "40×4 m", "colour": "zielony", "material": "siatka PP 3 mm", "print": "—", "extra": "montaż u klienta 17.12", "packing": "worek", "ship": "16.12.2026" },
+          { "qty": 2, "ticks": 0, "product": "Kosz do koszykówki", "variant": "ścienny, wysięg 1,2 m", "colour": "RAL 5010", "material": "stal ocynk.", "print": "—", "extra": "spawalnia + lakiernia", "packing": "paleta", "ship": "16.12.2026" }
+        ] },
+        { "client": "Hotel Morena Spa", "country": "Polska", "number": "PR/228/2026", "lines": [
+          { "qty": 10, "ticks": 10, "highlight": true, "product": "Mata do ćwiczeń", "variant": "180×60×1,5 cm", "colour": "beż", "material": "NBR", "print": "logo tłoczone", "extra": "z magazynu", "packing": "karton zbiorczy", "ship": "14.12.2026" }
+        ] },
+        { "client": "Fitnesspark Nordhalle", "country": "Niemcy", "number": "PR/204/2026", "lines": [
+          { "qty": 4, "ticks": 0, "hand": "z tyg. 50", "product": "Skrzynia plyometryczna", "variant": "3 w 1 (50/60/75)", "colour": "czarny", "material": "pianka + PVC", "print": "logo haft", "extra": "dosłać kurierem, etykiety DE", "packing": "karton", "ship": "18.12.2026" }
+        ] }
+      ]
+    }
+  ]
+}
